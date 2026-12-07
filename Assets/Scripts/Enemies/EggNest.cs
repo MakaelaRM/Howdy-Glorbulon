@@ -316,6 +316,7 @@ public class EggNest : MonoBehaviour
             stats = e.AddComponent<EnemyStats>();
         if (stats != null) stats.ShouldRespawn = false;
         if (e.GetComponent<AimTarget>() == null) e.AddComponent<AimTarget>();
+        if (e.GetComponent<EnemyHealthBar>() == null) e.AddComponent<EnemyHealthBar>();
     }
 
     GameObject PickPrefab()

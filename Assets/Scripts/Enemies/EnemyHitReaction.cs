@@ -116,7 +116,7 @@ public class EnemyHitReaction : MonoBehaviour
         else SetPaused(true);
 
         ApplyFlash(1f);
-        onHit.Invoke();
+        onHit?.Invoke();
     }
 
     void Update()
@@ -133,7 +133,7 @@ public class EnemyHitReaction : MonoBehaviour
         if (stunTimer > 0f)
         {
             stunTimer -= dt;
-            if (stunTimer <= 0f && pest == null) SetPaused(false);
+            if (stunTimer <= 0f && pest == null && !EnemyStats.IsDeadOn(this)) SetPaused(false);
         }
 
         if (flashTimer >= 0f)
