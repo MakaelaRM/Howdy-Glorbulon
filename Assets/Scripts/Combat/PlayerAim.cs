@@ -69,11 +69,16 @@ public class PlayerAim : MonoBehaviour
     void OnDisable()
     {
         if (CurrentTarget) CurrentTarget.SetTargeted(false);
+        CurrentTarget = null;
         if (arrow) arrow.gameObject.SetActive(false);
         if (Instance == this) Instance = null;
     }
 
-    void OnEnable() { if (arrow) arrow.gameObject.SetActive(true); }
+    void OnEnable()
+    {
+        Instance = this;
+        if (arrow) arrow.gameObject.SetActive(true);
+    }
     void OnDestroy() { if (arrow) Destroy(arrow.gameObject); }
 
     /// Direction to fire from the muzzle: straight at the target if there is one, otherwise along the aim.

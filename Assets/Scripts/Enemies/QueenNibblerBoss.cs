@@ -1111,6 +1111,7 @@ public class QueenNibblerBoss : MonoBehaviour
         if (s == null && e.GetComponent<AlienWildWest.PestChomper>() != null) s = e.AddComponent<EnemyStats>();
         if (s != null) s.ShouldRespawn = false;
         if (e.GetComponent<AimTarget>() == null) e.AddComponent<AimTarget>();
+        if (e.GetComponent<EnemyHealthBar>() == null) e.AddComponent<EnemyHealthBar>();
     }
 
     void SetWalls(bool on)
