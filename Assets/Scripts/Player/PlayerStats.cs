@@ -99,6 +99,7 @@ public class PlayerStats : MonoBehaviour
 
         death = GetComponent<DeathRespawn>();
         if (death == null) death = gameObject.AddComponent<DeathRespawn>();
+        if (GetComponent<PlayerFallKill>() == null) gameObject.AddComponent<PlayerFallKill>();
     }
 
     void Start()

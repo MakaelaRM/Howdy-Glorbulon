@@ -1105,8 +1105,15 @@ public class QueenNibblerBoss : MonoBehaviour
     }
 
     // Same setup the spawners use: they don't respawn, and they get an aim ring.
-    static void PrepareMinion(GameObject e)
+    void PrepareMinion(GameObject e)
     {
+        var chomper = e.GetComponent<AlienWildWest.PestChomper>();
+        if (chomper)
+        {
+            chomper.leashCenter = Center;
+            chomper.leashRadius = arenaRadius;
+            chomper.stayOnFloor = true;
+        }
         EnemyStats s = e.GetComponent<EnemyStats>();
         if (s == null && e.GetComponent<AlienWildWest.PestChomper>() != null) s = e.AddComponent<EnemyStats>();
         if (s != null) s.ShouldRespawn = false;

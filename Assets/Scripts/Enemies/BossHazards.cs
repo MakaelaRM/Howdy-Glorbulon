@@ -134,6 +134,34 @@ public class BossHazard : MonoBehaviour
         return m;
     }
 
+    const float ProbeUp = 2.5f, ProbeDown = 2f;
+
+    public static float GroundHeight(Vector3 at, float radius)
+    {
+        float best = float.NegativeInfinity;
+        ProbeGround(at, ref best);
+        if (radius > 0.05f)
+            for (int i = 0; i < 8; i++)
+            {
+                float a = i * Mathf.PI * 0.25f;
+                ProbeGround(at + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * radius * 0.8f, ref best);
+            }
+        return float.IsNegativeInfinity(best) ? at.y : best;
+    }
+
+    static void ProbeGround(Vector3 p, ref float best)
+    {
+        Vector3 origin = new Vector3(p.x, p.y + ProbeUp, p.z);
+        foreach (RaycastHit h in Physics.RaycastAll(origin, Vector3.down, ProbeUp + ProbeDown, ~0, QueryTriggerInteraction.Ignore))
+        {
+            Collider c = h.collider;
+            if (c.GetComponentInParent<CharacterController>() || c.GetComponentInParent<EnemyHitReaction>() ||
+                c.GetComponentInParent<AlienWildWest.PestChomper>() || c.GetComponentInParent<QueenNibblerBoss>() ||
+                c.GetComponentInParent<BossHazard>()) continue;
+            if (h.point.y > best) best = h.point.y;
+        }
+    }
+
     // soft disc with a bright rim
     static Texture2D DiscTexture()
     {
@@ -145,7 +173,7 @@ public class BossHazard : MonoBehaviour
             for (int x = 0; x < s; x++)
             {
                 float r = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / c;
-                float a = Mathf.Lerp(0.25f, 0.45f, r);           // see-through middle
+                float a = Mathf.Lerp(0.35f, 0.55f, r);           // see-through middle
                 if (r > 0.86f) a = 0.95f;                          // bright rim
                 a *= Mathf.Clamp01((1f - r) * c);                  // smooth outer edge
                 px[y * s + x] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(a) * 255f));
@@ -184,7 +212,7 @@ public class BossMarker : BossHazard
         var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
         Destroy(go.GetComponent<Collider>());
         go.name = "BossMarker";
-        go.transform.position = at + Vector3.up * 0.03f;
+        go.transform.position = new Vector3(at.x, GroundHeight(at, radius) + 0.05f, at.z);
         go.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
         var m = go.AddComponent<BossMarker>();
         m.Init(MarkerMaterial(0), color, life, new Vector3(radius * 2f, radius * 2f, 1f), grow);
@@ -197,7 +225,10 @@ public class BossMarker : BossHazard
         var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
         Destroy(go.GetComponent<Collider>());
         go.name = "BossMarker";
-        go.transform.position = from + dir * (length * 0.5f) + Vector3.up * 0.03f;
+        float top = float.NegativeInfinity;
+        for (float d = 0f; d <= length; d += 1f) top = Mathf.Max(top, GroundHeight(from + dir * d, width * 0.5f));
+        Vector3 mid = from + dir * (length * 0.5f);
+        go.transform.position = new Vector3(mid.x, top + 0.05f, mid.z);
         go.transform.rotation = Quaternion.LookRotation(Vector3.down, dir);   // lies flat, long side along dir
         var m = go.AddComponent<BossMarker>();
         m.Init(MarkerMaterial(1), color, life, new Vector3(width, length, 1f), 0.15f);
@@ -359,7 +390,7 @@ public class BossGooPuddle : BossHazard
         var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         Destroy(go.GetComponent<Collider>());
         go.name = "BossGooPuddle";
-        go.transform.position = at + Vector3.up * 0.02f;
+        go.transform.position = new Vector3(at.x, GroundHeight(at, radius * 0.5f) + 0.02f, at.z);
         go.transform.rotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
         var r = go.GetComponent<Renderer>();
         r.sharedMaterial = Goo(goo);
@@ -446,7 +477,9 @@ public class BossShockwave : BossHazard
         for (int i = 0; i < Segments; i++)
         {
             float a = i / (float)Segments * Mathf.PI * 2f;
-            line.SetPosition(i, center + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * radius);
+            Vector3 p = center + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * radius;
+            p.y = GroundHeight(p, 0f) + 0.08f;
+            line.SetPosition(i, p);
         }
     }
 }

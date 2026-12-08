@@ -49,6 +49,15 @@ namespace AlienWildWest
         [Header("Events")]
         public UnityEngine.Events.UnityEvent onBite;
 
+        [Header("Staying Put")]
+        [Tooltip("Above 0: never hops further than this from Leash Center (metres). The Queen sets this on the Nibblers she calls.")]
+        public float leashRadius = 0f;
+        public Vector3 leashCenter;
+        [Tooltip("Won't hop off a ledge: only moves where there's floor near the height it started at.")]
+        public bool stayOnFloor = false;
+        [Tooltip("How far the floor can drop before it counts as a ledge (metres).")]
+        public float maxDrop = 0.6f;
+
         static readonly List<PestChomper> All = new List<PestChomper>();
         static int nextSlot;
         float slotAngle;
@@ -58,6 +67,8 @@ namespace AlienWildWest
         float groundY;
         float t;
         float stunTimer;
+        float footDepth;
+        Vector3 lastSafe;
 
         public bool IsStunned => stunTimer > 0f;
 
@@ -74,6 +85,13 @@ namespace AlienWildWest
             else Debug.LogWarning("PestChomper: no child ending in _Jaw found under " + name);
             baseScale = transform.localScale;
             groundY = transform.position.y;
+            lastSafe = transform.position;
+            if (stayOnFloor)
+            {
+                float hit = FloorDistance(transform.position, 6f);
+                if (hit < 0f) stayOnFloor = false;
+                else footDepth = hit;
+            }
             if (!target)
             {
                 GameObject p = GameObject.FindWithTag("Player");
@@ -176,7 +194,23 @@ namespace AlienWildWest
                 float g = (u - air) / (1f - air);
                 sy = 1f - squash * Mathf.Sin(g * Mathf.PI);                    // squash on landing
             }
-            Vector3 pos = transform.position; pos.y = groundY + y; transform.position = pos;
+            Vector3 pos = transform.position;
+            if (leashRadius > 0f)
+            {
+                Vector3 off = pos - leashCenter; off.y = 0f;
+                if (off.magnitude > leashRadius)
+                {
+                    off = off.normalized * leashRadius;
+                    pos.x = leashCenter.x + off.x;
+                    pos.z = leashCenter.z + off.z;
+                }
+            }
+            if (stayOnFloor)
+            {
+                if (FloorDistance(pos, footDepth + maxDrop) >= 0f) lastSafe = pos;
+                else { pos.x = lastSafe.x; pos.z = lastSafe.z; }
+            }
+            pos.y = groundY + y; transform.position = pos;
             float sx = 1f / Mathf.Sqrt(Mathf.Max(0.2f, sy));                   // keep the volume roughly the same
             transform.localScale = Vector3.Scale(baseScale, new Vector3(sx, sy, sx));
 
@@ -199,6 +233,22 @@ namespace AlienWildWest
                 if (invertJaw) ang = -ang;
                 jaw.localRotation = jawRest * Quaternion.Euler(ang, 0f, 0f);
             }
+        }
+
+        float FloorDistance(Vector3 at, float maxBelow)
+        {
+            const float above = 1f;
+            Vector3 origin = new Vector3(at.x, groundY + above, at.z);
+            float best = -1f;
+            foreach (RaycastHit h in Physics.RaycastAll(origin, Vector3.down, above + maxBelow, ~0, QueryTriggerInteraction.Ignore))
+            {
+                if (h.collider.transform.IsChildOf(transform)) continue;
+                if (h.collider.GetComponentInParent<PestChomper>()) continue;
+                if (h.collider.GetComponentInParent<CharacterController>()) continue;
+                float d = Mathf.Max(0f, h.distance - above);
+                if (best < 0f || d < best) best = d;
+            }
+            return best;
         }
     }
 }
