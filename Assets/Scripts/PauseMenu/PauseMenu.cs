@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
@@ -17,7 +18,7 @@ public class PauseMenu : MonoBehaviour
     private float previousTimeScale = 1f;
 
     // Gameplay scripts temporarily disabled while paused.
-    private MonoBehaviour[] playerScripts;
+    private readonly List<MonoBehaviour> pausedScripts = new List<MonoBehaviour>();
 
     void Start()
     {
@@ -27,9 +28,10 @@ public class PauseMenu : MonoBehaviour
 
         Time.timeScale = 1f;
 
-        if (player != null)
+        if (player == null)
         {
-            playerScripts = player.GetComponents<MonoBehaviour>();
+            GameObject found = GameObject.FindGameObjectWithTag("Player");
+            if (found != null) player = found.transform;
         }
 
         LoadGame();
@@ -57,12 +59,16 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 0f;
 
         // Disable player gameplay scripts.
-        if (playerScripts != null)
+        pausedScripts.Clear();
+        if (player != null)
         {
-            foreach (MonoBehaviour script in playerScripts)
+            foreach (MonoBehaviour script in player.GetComponentsInChildren<MonoBehaviour>())
             {
-                if (script != null && script != this)
+                if (script != null && script != this && script.enabled)
+                {
                     script.enabled = false;
+                    pausedScripts.Add(script);
+                }
             }
         }
 
@@ -85,17 +91,15 @@ public class PauseMenu : MonoBehaviour
         pauseMenuPanel.SetActive(false);
 
         // Re-enable player gameplay scripts.
-        if (playerScripts != null)
+        foreach (MonoBehaviour script in pausedScripts)
         {
-            foreach (MonoBehaviour script in playerScripts)
-            {
-                if (script != null)
-                    script.enabled = true;
-            }
+            if (script != null)
+                script.enabled = true;
         }
+        pausedScripts.Clear();
 
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
     }
 
     public void OpenControls()
