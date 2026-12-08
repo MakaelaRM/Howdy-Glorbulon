@@ -107,6 +107,7 @@ public class BoxTriggerSpawner : MonoBehaviour
             GameObject spawned = Instantiate(prefab, position, rotation, spawnParent);
             ApplyRespawnSetting(spawned, respawnMarker);
             if (spawned.GetComponent<AimTarget>() == null) spawned.AddComponent<AimTarget>();
+            if (spawned.GetComponent<EnemyHealthBar>() == null) spawned.AddComponent<EnemyHealthBar>();
             onSpawned?.Invoke(spawned);
         }
 

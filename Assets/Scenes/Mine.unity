@@ -9892,6 +9892,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4507935afb5b64f7a80bfd34f8de25ae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1072665793}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4507935afb5b64f7a80bfd34f8de25ae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1072665794}
   m_SourcePrefab: {fileID: 100100000, guid: 4507935afb5b64f7a80bfd34f8de25ae, type: 3}
 --- !u!4 &1072665789 stripped
 Transform:
@@ -9995,6 +9998,31 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   ringMaterial: {fileID: 0}
+--- !u!114 &1072665794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970161259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4102e235221b5b345973ce63c9bc707a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBar
+  heightAboveHitbox: 0.3
+  widthScale: 1
+  widthOverride: 0
+  barHeight: 0.13
+  padding: 0.018
+  fillColor: {r: 0.27450982, g: 0.84313726, b: 0.33333334, a: 1}
+  trackColor: {r: 0, g: 0, b: 0, a: 1}
+  chipColor: {r: 1, g: 0.12, b: 0.12, a: 1}
+  opacity: 0.7
+  chipHold: 0.3
+  chipFade: 0.45
+  deathFadeTime: 0.6
+  respawnFadeTime: 0.3
 --- !u!1 &1072731388
 GameObject:
   m_ObjectHideFlags: 0
@@ -14354,6 +14382,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fc0135039809a4fa7b6af042d477ae2a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1565306742}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fc0135039809a4fa7b6af042d477ae2a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1565306743}
   m_SourcePrefab: {fileID: 100100000, guid: fc0135039809a4fa7b6af042d477ae2a, type: 3}
 --- !u!4 &1565306738 stripped
 Transform:
@@ -14457,6 +14488,31 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   ringMaterial: {fileID: 0}
+--- !u!114 &1565306743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079314844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4102e235221b5b345973ce63c9bc707a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBar
+  heightAboveHitbox: 0.3
+  widthScale: 1
+  widthOverride: 0
+  barHeight: 0.13
+  padding: 0.018
+  fillColor: {r: 0.27450982, g: 0.84313726, b: 0.33333334, a: 1}
+  trackColor: {r: 0, g: 0, b: 0, a: 1}
+  chipColor: {r: 1, g: 0.12, b: 0.12, a: 1}
+  opacity: 0.7
+  chipHold: 0.3
+  chipFade: 0.45
+  deathFadeTime: 0.6
+  respawnFadeTime: 0.3
 --- !u!1001 &1591753167
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14541,6 +14597,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f98b3dc1cd1f5475e915c7614c91f4f9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1831340942}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f98b3dc1cd1f5475e915c7614c91f4f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1831340943}
   m_SourcePrefab: {fileID: 100100000, guid: f98b3dc1cd1f5475e915c7614c91f4f9, type: 3}
 --- !u!4 &1591753168 stripped
 Transform:
@@ -17312,6 +17371,31 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   ringMaterial: {fileID: 0}
+--- !u!114 &1831340943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1831340938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4102e235221b5b345973ce63c9bc707a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBar
+  heightAboveHitbox: 0.3
+  widthScale: 1
+  widthOverride: 0
+  barHeight: 0.13
+  padding: 0.018
+  fillColor: {r: 0.27450982, g: 0.84313726, b: 0.33333334, a: 1}
+  trackColor: {r: 0, g: 0, b: 0, a: 1}
+  chipColor: {r: 1, g: 0.12, b: 0.12, a: 1}
+  opacity: 0.7
+  chipHold: 0.3
+  chipFade: 0.45
+  deathFadeTime: 0.6
+  respawnFadeTime: 0.3
 --- !u!1 &1841411267 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b97de33ba38704cd1999e4a621d5c0a8, type: 3}
